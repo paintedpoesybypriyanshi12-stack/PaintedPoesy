@@ -1,0 +1,161 @@
+/* ------------------------------------------------------------------
+   Painted Poesy by Priyanshi: Other Works
+   The Other Works page and its pop-ups are built from this file.
+   Entries appear in this order. The first line under each title is the
+   tagline; "reflection" holds the paragraphs that follow it.
+
+   Each image has two files in images/other-works/: the full-size photo
+   (opened in the pop-up) and a "-small" copy used on the page. w and h
+   are the full-size photo's pixel size, used to reserve its space while
+   it loads; keep them in step if a photo is replaced.
+
+   These works are not part of Navarathna: no gem, series, medium,
+   dimensions or year is shown for them unless added here.
+------------------------------------------------------------------- */
+
+window.OTHER_WORKS_INTRO =
+  "A building I know by its outline. A face that only appears when I step back. My own lungs, seen in rust and gold. Away from the nine gems of Navarathna, I find myself painting things I recognize but don’t necessarily know how to describe. Sometimes a line gets closer than a sentence can.";
+
+window.OTHER_WORKS = [
+  {
+    id: "amli-fountain-place", title: "Amli Fountain Place",
+    image: "amli-fountain-place", w: 1600, h: 2000,
+    alt: "Amli Fountain Place, framed: a painting of a faceted blue glass tower rising behind green trees, set against a warm yellow sky, with a street and small cars along the bottom edge.",
+    tagline: "Where the straight line meets the tree.",
+    reflection: [
+      "What draws me to this Dallas view is the point where the windows disappear behind the leaves. Above the trees, I can follow the blue grid almost to the tip of the tower. At street level, a branch interrupts a line, and I have to imagine where it continues.",
+      "I gave the sky the warmest color in the painting. Against that yellow, a building made of glass feels a little less distant. It becomes a place I know from the ground.",
+    ],
+  },
+  {
+    id: "my-magic-doodle", title: "My Magic Doodle",
+    image: "my-magic-doodle", w: 2000, h: 1500,
+    alt: "My Magic Doodle, framed: a horizontal painting covered in hundreds of small silver curls on black, thinning into a dark current that runs across the surface.",
+    tagline: "The distance between a curl and a current.",
+    reflection: [
+      "Up close, I can follow a single silver curl around its bend. From a few steps away, I lose it. What I see instead is a dark current moving through hundreds of small, bright marks.",
+      "The magic in this piece is that I can move between those two views, but I can never quite hold them both. Each time I go looking for the curl I started with, a different one catches my eye.",
+    ],
+  },
+  {
+    id: "ore", title: "Ore",
+    image: "ore", w: 2000, h: 1500,
+    alt: "Ore, framed: two rough-edged horizontal bands of crumpled metallic texture in silver, copper and pale gold on a black ground, separated by a narrow dark gap.",
+    tagline: "What the seam reveals.",
+    reflection: [
+      "Two rough-edged bands stretch across a black ground. Silver catches on the high folds, while copper and pale gold settle into the creases. I find myself reading the surface by touch, even when I’m only looking.",
+      "The narrow break between the bands is what gives the work its depth for me. My eye can’t cross from one bright ridge to the next without passing through that dark seam. For a moment, I see the material beneath the shine.",
+    ],
+  },
+  {
+    id: "faces", title: "Faces",
+    image: "faces", w: 1600, h: 2000,
+    alt: "Faces, framed: tangled white, silver, gold and copper drip lines on black, among which red lips and closed eyelids outline several faces.",
+    tagline: "An expression before a face.",
+    reflection: [
+      "I notice a red mouth before I know whose it is. Then an eyelid comes into focus, a cheek takes shape, and a face I hadn’t seen a moment earlier looks back at me. A white line that belongs to one expression seems just as necessary to the next.",
+      "I’m interested in how little it takes to recognize a feeling in someone else. Here, a mouth or a lowered brow can be enough, even when the rest of the face is still uncertain.",
+    ],
+  },
+  {
+    id: "memory-fragments", title: "Memory Fragments",
+    image: "memory-fragments", w: 1600, h: 2000,
+    alt: "Memory Fragments, framed: a profile of a head drawn in small triangles at the center, crossed by straight silver lines and a gold grid over black and white marbling.",
+    tagline: "What stays recognizable.",
+    reflection: [
+      "At the center of the painting, a profile begins to come apart into small triangles. I can follow the outline of the face on one side. On the other, there are gaps where I expect a feature to be, yet I still recognize the head.",
+      "That feels close to the way I remember a person. I might struggle to bring a whole face to mind, then recognize the tilt of it immediately. Sometimes a fragment holds the likeness more faithfully than a complete outline could.",
+    ],
+  },
+  {
+    id: "rock-head", title: "Rock Head",
+    image: "rock-head", w: 1600, h: 2000,
+    alt: "Rock Head, framed: a glossy, stone-like form in black, gray and white marbling, roughly the shape of a head in profile, on a dark charcoal ground.",
+    tagline: "A portrait the stone almost keeps to itself.",
+    reflection: [
+      "Some days I see a head first. On others, I see a dark, stone-like form with a pale vein folding back through it. Once I notice the profile, even the smallest change in the marbling begins to look like expression.",
+      "I like the moment just before that happens. There is room then for the shape to be a stone, a face, or simply a passage of gray that I want to follow a little farther.",
+    ],
+  },
+  {
+    id: "fire-series", title: "Fire Series",
+    image: "fire-series", w: 2400, h: 1336,
+    alt: "Fire Series, three framed panels hung side by side: dark shapes rising through red; a web of gold over red; and a mostly dark crimson panel with warmer red and gold near its lower edge.",
+    tagline: "Three ways of holding heat.",
+    reflection: [
+      "In the first panel, slender dark shapes rise through red. In the middle, gold spreads into a fine web. By the third, much of the surface has darkened, and my eye goes looking for warmth along the lower edge.",
+      "Placed side by side, the panels change what I understand as fire. The first gives me its upward pull. The last holds the part I might otherwise overlook: the heat that stays after there is hardly a flame left to see.",
+    ],
+  },
+  {
+    id: "eternal-fire", title: "Eternal Fire",
+    image: "eternal-fire", w: 1600, h: 2000,
+    alt: "Eternal Fire, framed: a burst of cream and white widening through orange and yellow from the top, ending in a lacy, uneven edge above deep red and brown.",
+    tagline: "The hottest part is almost white.",
+    reflection: [
+      "I expect a flame to draw my eyes upward. This painting draws them down. A luminous passage of cream and white widens through the orange, then gathers into a delicate, uneven edge above the deep red below.",
+      "That lower edge is where I spend the most time. Its small loops and openings give the brightness a shape I can follow. What first feels like one rush of heat becomes a reason to look slowly.",
+    ],
+  },
+  {
+    id: "yall-street", title: "Ya’ll Street", wide: true,
+    image: "yall-street", w: 3000, h: 1011,
+    alt: "Ya’ll Street, five framed black-ink sketches hung in a row, each showing the same road, trees and distant towers as a new building rises on the block between them.",
+    tagline: "One street, five moments of becoming.",
+    reflection: [
+      "I kept the road and the distant towers in view across all five sketches. They give me a way to measure changes that might otherwise slip past: a crane above a low foundation, another row of floors, a roofline beginning to hold its own against the skyline.",
+      "What interests me is the moment a building becomes familiar. I can point to where a floor was added. It’s harder to say when I began to expect the building to be there.",
+    ],
+    // Shown in upload order, each with its own caption.
+    sketches: [
+      { label: "Sketch 01", image: "yall-street-01", w: 2000, h: 1500,
+        alt: "Sketch 01, framed: a black-ink street view with a crane rising over the low first levels of a building, towers and an arched roof behind it.",
+        caption: "A single crane lifts my eye from the low first levels. For now, the towers behind it still have most of the sky to themselves." },
+      { label: "Sketch 02", image: "yall-street-02", w: 2000, h: 1500,
+        alt: "Sketch 02, framed: the same street view with an open, curved construction site in the middle ground and the arched roof and towers beyond.",
+        caption: "The open site gives the view a different center. I follow its curved perimeter before my eye returns to the buildings beyond." },
+      { label: "Sketch 03", image: "yall-street-03", w: 2000, h: 1500,
+        alt: "Sketch 03, framed: the same street view with stacked floors of a new building stretching across the block, the arched roof partly visible behind them.",
+        caption: "Stacked floors draw a new horizontal line across the block. The arched roof behind them is still visible, but I have to look for it now." },
+      { label: "Sketch 04", image: "yall-street-04", w: 2000, h: 1500,
+        alt: "Sketch 04, framed: the same street view with two cranes above a tall, darkly shaded new building rising among the towers.",
+        caption: "Two cranes share the sky. Beneath them, the darker face of the rising building has begun to hold its own against the towers." },
+      // No separate photograph of Sketch 05 was supplied yet. Add its files as
+      // yall-street-05.jpg and yall-street-05-small.jpg, then fill in image,
+      // w, h and alt. Until then, only its caption is shown.
+      { label: "Sketch 05", image: null, w: 2000, h: 1500,
+        alt: "",
+        caption: "Without the cranes, my eye settles on the stepped roofline and its small line of trees. I recognize the street, but I recognize it by a different silhouette." },
+    ],
+  },
+  {
+    id: "dna-unwinding", title: "DNA Unwinding",
+    image: "dna-unwinding", w: 2400, h: 1624,
+    alt: "DNA Unwinding, two framed panels side by side: on the left, a gold strand curving through black; on the right, bronze and gold threads separating around dark pockets.",
+    tagline: "A strand loosens across two panels.",
+    reflection: [
+      "On the left, a gold strand makes a long, loose turn through black. On the right, bronze and gold separate into finer threads around pockets of darkness. I think of DNA here less as a diagram than as a way to imagine something closely held beginning to open.",
+      "The space between the panels matters to me. I can’t trace a continuous path across it. I have to release the strand on one side and find it again, in a different form, on the other.",
+    ],
+  },
+  {
+    id: "colored-dreams", title: "Colored Dreams",
+    image: "colored-dreams", w: 1600, h: 2000,
+    alt: "Colored Dreams, framed: teal washes with smoky dark pools spreading across the surface, edged with orange and touches of magenta and pink.",
+    tagline: "The color is what I remember.",
+    reflection: [
+      "There are dreams I can’t retell, though I can still tell you what color they were. That is how I enter this painting. Teal fills much of the surface, deepening into smoky pools in some places and thinning enough for a darker edge to show through in others.",
+      "What stays with me afterward is a little orange at the edge, or the pink I barely noticed while I was looking. I like that the smallest passages can have the longest life in memory.",
+    ],
+  },
+  {
+    id: "breathe", title: "Breathe",
+    image: "breathe", w: 1600, h: 2000,
+    alt: "Breathe, framed: branching gold and rust marbling over deep brown-red, with a forked band of dark red crystals near the top.",
+    tagline: "A self-portrait from the inside.",
+    reflection: [
+      "These are my lungs. I chose to represent them through branching texture and color rather than an anatomical outline. My eye follows the fork of deep red near the top, then the much finer gold passages spreading through the rust-colored ground.",
+      "There is something intimate about painting a part of myself I know through feeling rather than sight. Most of the time, a breath comes and goes without asking for my attention. When I stand in front of this piece, I notice the next one.",
+    ],
+  },
+];

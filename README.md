@@ -13,6 +13,7 @@ Planned address: `paintedpoesybypriyanshi.com` (domain not yet connected).
 | **Home** | A full-screen, slowly flowing animation made from the Blue Sapphire painting, the headline, and links to the three sections. |
 | **About Me** | Priyanshi's story, practice and process, with close-up photographs. |
 | **Navarathna** | The series introduction, the tradition behind it, and all nine works with their descriptions. Each painting opens into a larger view. |
+| **Other Works** | Twelve works outside the series, each beside Priyanshi's reflection on it, including the five Ya’ll Street sketches. Each work opens into a larger view. |
 | **Contact Us** | A pop-up form, available from every page. |
 
 It is a plain static website: HTML, CSS and JavaScript with no build step, so it can
@@ -22,15 +23,17 @@ laptops, and follows the visitor's light or dark setting on the inner pages.
 ## Folder layout
 
 ```
-index.html                 All pages (Home, About, Navarathna) in one file
+index.html                 All pages (Home, About, Navarathna, Other Works) in one file
 assets/
-  works.js                 ← Site settings and all painting details (edit this one)
+  works.js                 ← Site settings and all Navarathna painting details (edit this one)
+  other-works.js           ← The Other Works page: introduction, works, sketches
   app.js                   Page switching, gallery, pop-ups, contact form
   style.css                Colours, fonts and layout
   flow-sapphire.js         The animated background on the home page
 images/
   works/                   The main photograph of each painting
   detail/                  Close-ups used in pop-ups and on the About page
+  other-works/             Other Works photos: a full-size file and a "-small" copy of each
   flow/sapphire-full.jpg   Source image for the home-page animation
 ```
 
@@ -56,9 +59,17 @@ Any of these can also be set on an individual painting to override the shared va
 2. Save it in `images/works/`, for example `images/works/cats-eye.jpg`.
 3. In `works.js`, point that painting's `image:` to the new file and update its `alt:` text.
 
-*Still to do:* **Cat's-eye** uses an older phone photo (`images/works/midnight.jpg`)
-until its professional photograph is ready. When it is, follow the steps above and set
-`gemConfirmed: true` on its entry.
+**Other Works.** The page at `#/other-works` is built from **`assets/other-works.js`**:
+the introduction, then each work in display order with its title, tagline (the line
+under the title) and reflection paragraphs. Each photo has two files in
+`images/other-works/`: the full-size one (about 2000 px on its longest side, used in the
+pop-up) and a `-small` copy (about half that, used on the page). Photos are shown whole,
+never cropped. These works carry no gem, series, medium, size or year unless you add them.
+
+*Still to do:* Ya’ll Street **Sketch 05** has its caption but no photo of its own yet.
+Save it as `yall-street-05.jpg` and `yall-street-05-small.jpg` in `images/other-works/`,
+then fill in its `image`, `w`, `h` and `alt` in `other-works.js`. Until then a
+"Photograph to come" box shows in draft previews only.
 
 **Contact form.** Messages are delivered by [Web3Forms](https://web3forms.com) (free plan)
 to paintedpoesybypriyanshi12@gmail.com. Settings are in `web3forms` at the top of

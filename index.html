@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=27">
 
 <!-- ================= HOME ================= -->
 <section id="home" class="page" aria-label="Painted Poesy by Priyanshi">
@@ -31,6 +31,7 @@
         <ul>
           <li><a href="#/about"><span class="label">About Me</span></a></li>
           <li><a href="#/navarathna"><small>Current Series</small><span class="label">Navarathna</span></a></li>
+          <li><a href="#/other-works"><span class="label">Other Works</span></a></li>
           <li><button type="button" data-contact><span class="label">Contact Us</span></button></li>
         </ul>
       </nav>
@@ -52,6 +53,7 @@
     <nav aria-label="Main">
       <a href="#/about" data-nav="about">About Me</a>
       <a href="#/navarathna" data-nav="navarathna">Navarathna</a>
+      <a href="#/other-works" data-nav="other-works">Other Works</a>
       <button type="button" data-contact>Contact Us</button>
     </nav>
   </div>
@@ -236,6 +238,19 @@
     </div>
   </section>
 
+  <!-- ================= OTHER WORKS ================= -->
+  <section class="page" data-route="other-works" hidden>
+    <div class="wrap ow-intro">
+      <h1>Other Works</h1>
+      <div class="prose">
+        <p class="lede" id="ow-intro"></p>
+      </div>
+    </div>
+    <div class="wrap ow-list">
+      <div class="entries" id="ow-entries"></div>
+    </div>
+  </section>
+
   <!-- ================= NOT FOUND ================= -->
   <section class="page wrap" data-route="notfound" hidden>
     <div class="legal notfound">
@@ -258,6 +273,7 @@
     <nav aria-label="Footer">
       <a href="#/about">About Me</a>
       <a href="#/navarathna">Navarathna</a>
+      <a href="#/other-works">Other Works</a>
       <button type="button" data-contact>Contact</button>
       <a id="foot-ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
     </nav>
@@ -292,7 +308,7 @@
       <div class="desc" id="art-desc"></div>
       <nav class="art-nav" aria-label="Artwork navigation">
         <button type="button" id="art-prev">&larr; Previous Work</button>
-        <button type="button" data-close>Back to Navarathna</button>
+        <button type="button" data-close id="art-back">Back to Navarathna</button>
         <button type="button" id="art-next">Next Work &rarr;</button>
       </nav>
     </div>
@@ -335,6 +351,7 @@
   </div>
 </dialog>
 
-<script src="assets/works.js?v=24"></script>
-<script src="assets/flow-sapphire.js?v=24"></script>
-<script src="assets/app.js?v=24"></script>
+<script src="assets/works.js?v=27"></script>
+<script src="assets/other-works.js?v=27"></script>
+<script src="assets/flow-sapphire.js?v=27"></script>
+<script src="assets/app.js?v=27"></script>

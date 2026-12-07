@@ -38,14 +38,60 @@
       </div>
     </article>`).join("");
 
+  /* ---------- Other Works page ---------- */
+  const OTHER = window.OTHER_WORKS || [];
+  const owSrc = (name, small) => `images/other-works/${name}${small ? "-small" : ""}.jpg`;
+  // Page images use the small file and switch to the full one on large, dense screens.
+  function owImg(o, alt, sizes, eager) {
+    const sw = Math.round(o.w / 2);
+    return `<img src="${owSrc(o.image, true)}" srcset="${owSrc(o.image, true)} ${sw}w, ${owSrc(o.image)} ${o.w}w" sizes="${sizes}"`
+      + ` width="${o.w}" height="${o.h}" alt="${esc(alt)}"${eager ? ` fetchpriority="high"` : ` loading="lazy"`} decoding="async">`;
+  }
+  // Views shown in the pop-up: the whole work, then any sketches that have a photo.
+  const owViews = w => [{ src: owSrc(w.image), label: "View Full Work", alt: w.alt, caption: "" }]
+    .concat((w.sketches || []).filter(k => k.image).map(k =>
+      ({ src: owSrc(k.image), label: k.label, alt: k.alt, caption: `${k.label}: ${k.caption}`, key: k.label })));
+  $("#ow-intro").textContent = window.OTHER_WORKS_INTRO || "";
+  $("#ow-entries").innerHTML = OTHER.map((w, i) => {
+    const sizes = w.wide ? "(max-width: 76rem) calc(100vw - 32px), 74rem" : "(max-width: 860px) calc(100vw - 32px), 40rem";
+    const views = owViews(w);
+    const sketches = (w.sketches || []).map(k => {
+      const v = views.findIndex(x => x.key === k.label);
+      return `<li><figure class="sketch">${k.image
+        ? `<button type="button" class="sketch-img" data-ow="${w.id}" data-view="${v}">${owImg(k, k.alt, "(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 24rem", false)}<span class="sr">Open larger view</span></button>`
+        : `<div class="sketch-missing draft-only" style="aspect-ratio:${k.w} / ${k.h}"><span class="draft-tag">Photograph to come</span></div>`}
+        <figcaption><span class="sketch-label">${esc(k.label)}</span> ${esc(k.caption)}</figcaption></figure></li>`;
+    }).join("");
+    return `
+    <article class="entry ow-entry${w.wide ? " wide" : ""}" id="ow-${w.id}" aria-labelledby="ow-${w.id}-t">
+      <button type="button" class="entry-img" data-ow="${w.id}" data-view="0">${owImg(w, w.alt, sizes, i === 0)}<span class="sr">Open larger view</span></button>
+      <div class="entry-text">
+        <div class="entry-title">
+          <h2 id="ow-${w.id}-t">${esc(w.title)}</h2>
+          <p class="tagline">${esc(w.tagline)}</p>
+        </div>
+        <div class="desc">${w.reflection.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+      </div>
+      ${sketches ? `<ol class="sketches" aria-label="${esc(w.title)}: the five sketches">${sketches}</ol>` : ""}
+    </article>`;
+  }).join("");
+
   /* ---------- Dialogs ---------- */
   const artDlg = $("#artwork"), contactDlg = $("#contact");
+  let opener = null;   // element focused when the artwork pop-up was opened
   const openDialog = d => { if (!d.open) { d.showModal(); document.body.style.overflow = "hidden"; } };
   const closeDialog = d => { if (d.open) d.close(); };
   [artDlg, contactDlg].forEach(d => {
     d.addEventListener("close", () => {
       if (!artDlg.open && !contactDlg.open) document.body.style.overflow = "";
-      if (d === artDlg && /^#\/navarathna\/.+/.test(location.hash)) history.replaceState(null, "", "#/navarathna");
+      if (d === artDlg) {
+        const m = location.hash.match(/^#\/(navarathna|other-works)\/.+/);
+        if (m) history.replaceState(null, "", "#/" + m[1]);
+        // Return focus to the image (or button) that opened the pop-up.
+        const back = opener && document.contains(opener) && !opener.closest("[hidden]") ? opener : null;
+        opener = null;
+        if (back) back.focus();
+      }
     });
     d.addEventListener("click", e => { if (e.target === d) closeDialog(d); });
   });
@@ -54,7 +100,9 @@
     const t = e.target;
     const c = t.closest("[data-close]"); if (c) closeDialog(c.closest("dialog"));
     if (t.closest("[data-contact]")) openContact();
-    const w = t.closest("[data-work]"); if (w) location.hash = "#/navarathna/" + w.dataset.work;
+    const w = t.closest("[data-work]"); if (w) { opener = w; location.hash = "#/navarathna/" + w.dataset.work; }
+    const o = t.closest("[data-ow]");
+    if (o) { opener = o; const v = +o.dataset.view || 0; location.hash = "#/other-works/" + o.dataset.ow + (v ? "/" + v : ""); }
     const j = t.closest("[data-jump]");
     if (j) {
       e.preventDefault();
@@ -73,22 +121,33 @@
     setTimeout(() => $("#c-name").focus(), 30);
   }
 
-  function openArtwork(id) {
-    const i = WORKS.findIndex(x => x.id === id); if (i < 0) return;
-    const w = WORKS[i];
-    const views = [{ src: w.image, label: "View Full Painting", alt: w.alt }]
-      .concat(w.views.map(v => ({ src: v.src, label: v.label, alt: `${titleOf(w)}. ${v.label}.` })));
-    const img = $("#art-img");
+  const CLOSER_TEXT = $("#art-closer").textContent;
+  // Fills the pop-up's main image and thumbnails. With captions on, the line
+  // under the image shows the current view's caption (hidden when it has none).
+  function setViews(views, start, captions) {
+    const img = $("#art-img"), closer = $("#art-closer");
     const show = k => {
       img.src = views[k].src; img.alt = views[k].alt;
       $$("#art-thumbs button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
+      if (captions) { closer.textContent = views[k].caption; closer.hidden = !views[k].caption; }
     };
     $("#art-thumbs").innerHTML = views.length > 1
       ? views.map(v => `<button type="button" title="${esc(v.label)}" aria-label="${esc(v.label)}"><img src="${v.src}" alt=""></button>`).join("")
       : "";
     $$("#art-thumbs button").forEach((b, k) => b.addEventListener("click", () => show(k)));
-    $("#art-closer").hidden = views.length < 2;
-    show(0);
+    if (!captions) { closer.textContent = CLOSER_TEXT; closer.hidden = views.length < 2; }
+    show(Math.min(Math.max(start, 0), views.length - 1));
+  }
+
+  function openArtwork(id) {
+    const i = WORKS.findIndex(x => x.id === id); if (i < 0) return;
+    const w = WORKS[i];
+    const views = [{ src: w.image, label: "View Full Painting", alt: w.alt }]
+      .concat(w.views.map(v => ({ src: v.src, label: v.label, alt: `${titleOf(w)}. ${v.label}.` })));
+    artDlg.classList.remove("ow");
+    setViews(views, 0, false);
+    $("#art-meta").hidden = false;
+    $("#art-back").textContent = "Back to Navarathna";
 
     $("#art-eyebrow").innerHTML = `Navarathna · ${esc(w.association)}${w.gemConfirmed ? "" : tag()}`;
     $("#art-title").textContent = titleOf(w);
@@ -98,9 +157,29 @@
       (SITE.draft && !w.year ? `<dt>Year</dt><dd class="todo">[Year completed]</dd>` : "");
     $("#art-desc").innerHTML = w.statement.map(p => `<p>${esc(p)}</p>`).join("");
     const prev = WORKS[(i - 1 + WORKS.length) % WORKS.length], next = WORKS[(i + 1) % WORKS.length];
-    $("#art-prev").onclick = () => { location.hash = "#/navarathna/" + prev.id; };
-    $("#art-next").onclick = () => { location.hash = "#/navarathna/" + next.id; };
+    $("#art-prev").onclick = () => { opener = $(`#work-${prev.id} .entry-img`); location.hash = "#/navarathna/" + prev.id; };
+    $("#art-next").onclick = () => { opener = $(`#work-${next.id} .entry-img`); location.hash = "#/navarathna/" + next.id; };
     $("#art-prev").title = titleOf(prev); $("#art-next").title = titleOf(next);
+    $(".art-info").scrollTop = 0;
+    openDialog(artDlg);
+  }
+
+  function openOther(id, view) {
+    const i = OTHER.findIndex(x => x.id === id); if (i < 0) return;
+    const w = OTHER[i];
+    artDlg.classList.add("ow");
+    setViews(owViews(w), parseInt(view, 10) || 0, true);
+    $("#art-eyebrow").textContent = "Other Works";
+    $("#art-title").textContent = w.title;
+    $("#art-tagline").textContent = w.tagline;
+    $("#art-meta").innerHTML = ""; $("#art-meta").hidden = true;   // no series facts for these works
+    $("#art-desc").innerHTML = w.reflection.map(p => `<p>${esc(p)}</p>`).join("");
+    const prev = OTHER[(i - 1 + OTHER.length) % OTHER.length], next = OTHER[(i + 1) % OTHER.length];
+    const go = x => { opener = $(`#ow-${x.id} .entry-img`); location.hash = "#/other-works/" + x.id; };
+    $("#art-prev").onclick = () => go(prev);
+    $("#art-next").onclick = () => go(next);
+    $("#art-prev").title = prev.title; $("#art-next").title = next.title;
+    $("#art-back").textContent = "Back to Other Works";
     $(".art-info").scrollTop = 0;
     openDialog(artDlg);
   }
@@ -237,6 +316,7 @@
     home: "Painted Poesy by Priyanshi | Contemporary Mixed-Media Art",
     about: "About Priyanshi Pandey | Painted Poesy",
     navarathna: "Navarathna Series | Nine Gems in Contemporary Abstraction",
+    "other-works": "Other Works | Painted Poesy by Priyanshi",
     notfound: "Page not found | Painted Poesy by Priyanshi",
   };
   function route() {
@@ -259,7 +339,9 @@
       syncMotion();
       setHeadH();
     }
-    if (r === "navarathna" && parts[1]) openArtwork(parts[1]); else closeDialog(artDlg);
+    if (r === "navarathna" && parts[1]) openArtwork(parts[1]);
+    else if (r === "other-works" && parts[1]) openOther(parts[1], parts[2]);
+    else closeDialog(artDlg);
   }
   window.addEventListener("hashchange", route);
   route();
