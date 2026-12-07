@@ -4,7 +4,7 @@ The website for **Painted Poesy by Priyanshi**: contemporary mixed-media paintin
 Priyanshi Pandey, Dallas, Texas. The site centres on the current series, **Navarathna**:
 nine paintings inspired by the nine gems of the Indian Navaratna tradition.
 
-Planned address: `paintedpoesybypriyanshi.com` (domain not yet connected).
+Live at [paintedpoesybypriyanshi.art](https://paintedpoesybypriyanshi.art).
 
 ## What's on the site
 
@@ -66,11 +66,6 @@ under the title) and reflection paragraphs. Each photo has two files in
 pop-up) and a `-small` copy (about half that, used on the page). Photos are shown whole,
 never cropped. These works carry no gem, series, medium, size or year unless you add them.
 
-*Still to do:* Ya’ll Street **Sketch 05** has its caption but no photo of its own yet.
-Save it as `yall-street-05.jpg` and `yall-street-05-small.jpg` in `images/other-works/`,
-then fill in its `image`, `w`, `h` and `alt` in `other-works.js`. Until then a
-"Photograph to come" box shows in draft previews only.
-
 **Contact form.** Messages are delivered by [Web3Forms](https://web3forms.com) (free plan)
 to paintedpoesybypriyanshi12@gmail.com. Settings are in `web3forms` at the top of
 `works.js`:
@@ -92,8 +87,9 @@ nothing and delivers no email. Run a local server (below) and open
 <http://localhost:8000/tests/contact-form.mock.html>; it prints PASS/FAIL for each check.
 Only a real submission proves an email arrives.
 
-**Draft markers.** While `draft: true` is set at the top of `works.js`, unconfirmed
-details show a small "To confirm" tag. Set it to `false` before launch.
+**Draft markers.** Draft mode is off (`draft: false` at the top of `works.js`). Setting it
+to `true` shows a small "To confirm" tag on unconfirmed details, a "Photograph to come"
+box for missing sketch photos, and a draft note in the footer. Use it only for previews.
 
 ## Seeing changes in a browser
 

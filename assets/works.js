@@ -8,7 +8,7 @@
 window.SITE = {
   // While true, unconfirmed details carry a small "To confirm" tag and
   // bracketed template text stays visible. Set to false before launch.
-  draft: true,
+  draft: false,
 
   // Contact form, delivered by Web3Forms (free plan) to the inbox the access
   // key was created for (paintedpoesybypriyanshi12@gmail.com).

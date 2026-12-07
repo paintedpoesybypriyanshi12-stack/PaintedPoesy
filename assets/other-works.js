@@ -120,11 +120,8 @@ window.OTHER_WORKS = [
       { label: "Sketch 04", image: "yall-street-04", w: 2000, h: 1500,
         alt: "Sketch 04, framed: the same street view with two cranes above a tall, darkly shaded new building rising among the towers.",
         caption: "Two cranes share the sky. Beneath them, the darker face of the rising building has begun to hold its own against the towers." },
-      // No separate photograph of Sketch 05 was supplied yet. Add its files as
-      // yall-street-05.jpg and yall-street-05-small.jpg, then fill in image,
-      // w, h and alt. Until then, only its caption is shown.
-      { label: "Sketch 05", image: null, w: 2000, h: 1500,
-        alt: "",
+      { label: "Sketch 05", image: "yall-street-05", w: 2000, h: 1500,
+        alt: "Sketch 05, framed: the same street view with no cranes, the new building's stepped roofline topped by a small line of trees, set among the towers.",
         caption: "Without the cranes, my eye settles on the stepped roofline and its small line of trees. I recognize the street, but I recognize it by a different silhouette." },
     ],
   },
