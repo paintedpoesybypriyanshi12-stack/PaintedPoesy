@@ -429,3 +429,15 @@ form.contact[aria-busy="true"] .btn { opacity: .7; cursor: progress; }
 @media (max-width: 640px) {
   .entry-text h2 { font-size: 2.25rem; }
 }
+/* sets (several photographs of one work): text first, then the images together */
+.ow-entry.set { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 2.5rem); }
+.ow-entry.set .entry-text { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1rem clamp(2rem, 6vw, 5rem); }
+.set-images {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; align-items: start;
+}
+.set-img { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.set-img img { width: 100%; height: auto; }
+@media (max-width: 860px) {
+  .ow-entry.set .entry-text { grid-template-columns: 1fr; }
+}

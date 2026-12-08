@@ -28,7 +28,7 @@ window.SITE = {
   instagram: "https://www.instagram.com/priartgram",
 };
 
-/* Series order follows the traditional Navaratna sequence.
+/* Series order follows the traditional Navarathna sequence.
    gemConfirmed: true where the series copy describes this exact painting;
    false where the pairing is a provisional match by colour. */
 window.WORKS = [

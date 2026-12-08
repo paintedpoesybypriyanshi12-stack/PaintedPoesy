@@ -47,8 +47,11 @@
     return `<img src="${owSrc(o.image, true)}" srcset="${owSrc(o.image, true)} ${sw}w, ${owSrc(o.image)} ${o.w}w" sizes="${sizes}"`
       + ` width="${o.w}" height="${o.h}" alt="${esc(alt)}"${eager ? ` fetchpriority="high"` : ` loading="lazy"`} decoding="async">`;
   }
-  // Views shown in the pop-up: the whole work, then any sketches that have a photo.
-  const owViews = w => [{ src: owSrc(w.image), label: "View Full Work", alt: w.alt, caption: "" }]
+  // Views shown in the pop-up: the whole work (or each image of a set that has
+  // a photo), then any sketches that have a photo.
+  const owViews = w => (w.images
+    ? w.images.filter(k => k.image).map(k => ({ src: owSrc(k.image), label: k.label, alt: k.alt, caption: "" }))
+    : [{ src: owSrc(w.image), label: "View Full Work", alt: w.alt, caption: "" }])
     .concat((w.sketches || []).filter(k => k.image).map(k =>
       ({ src: owSrc(k.image), label: k.label, alt: k.alt, caption: `${k.label}: ${k.caption}`, key: k.label })));
   $("#ow-intro").textContent = window.OTHER_WORKS_INTRO || "";
@@ -62,9 +65,12 @@
         : `<div class="sketch-missing draft-only" style="aspect-ratio:${k.w} / ${k.h}"><span class="draft-tag">Photograph to come</span></div>`}
         <figcaption><span class="sketch-label">${esc(k.label)}</span> ${esc(k.caption)}</figcaption></figure></li>`;
     }).join("");
+    // A set shows its title and reflection first, then its images together.
+    const set = w.images ? w.images.filter(k => k.image).map((k, n) =>
+      `<li><button type="button" class="set-img" data-ow="${w.id}" data-view="${n}">${owImg(k, k.alt, "(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 24rem", false)}<span class="sr">Open larger view</span></button></li>`).join("") : "";
     return `
-    <article class="entry ow-entry${w.wide ? " wide" : ""}" id="ow-${w.id}" aria-labelledby="ow-${w.id}-t">
-      <button type="button" class="entry-img" data-ow="${w.id}" data-view="0">${owImg(w, w.alt, sizes, i === 0)}<span class="sr">Open larger view</span></button>
+    <article class="entry ow-entry${w.wide ? " wide" : ""}${w.images ? " set" : ""}" id="ow-${w.id}" aria-labelledby="ow-${w.id}-t">
+      ${w.images ? "" : `<button type="button" class="entry-img" data-ow="${w.id}" data-view="0">${owImg(w, w.alt, sizes, i === 0)}<span class="sr">Open larger view</span></button>`}
       <div class="entry-text">
         <div class="entry-title">
           <h2 id="ow-${w.id}-t">${esc(w.title)}</h2>
@@ -73,6 +79,7 @@
         <div class="desc">${w.reflection.map(p => `<p>${esc(p)}</p>`).join("")}</div>
       </div>
       ${sketches ? `<ol class="sketches" aria-label="${esc(w.title)}: the five sketches">${sketches}</ol>` : ""}
+      ${set ? `<ul class="set-images" aria-label="${esc(w.title)}: images">${set}</ul>` : ""}
     </article>`;
   }).join("");
 
@@ -175,7 +182,7 @@
     $("#art-meta").innerHTML = ""; $("#art-meta").hidden = true;   // no series facts for these works
     $("#art-desc").innerHTML = w.reflection.map(p => `<p>${esc(p)}</p>`).join("");
     const prev = OTHER[(i - 1 + OTHER.length) % OTHER.length], next = OTHER[(i + 1) % OTHER.length];
-    const go = x => { opener = $(`#ow-${x.id} .entry-img`); location.hash = "#/other-works/" + x.id; };
+    const go = x => { opener = $(`#ow-${x.id} [data-ow]`); location.hash = "#/other-works/" + x.id; };
     $("#art-prev").onclick = () => go(prev);
     $("#art-next").onclick = () => go(next);
     $("#art-prev").title = prev.title; $("#art-next").title = next.title;

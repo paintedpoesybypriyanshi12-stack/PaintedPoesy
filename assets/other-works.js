@@ -1,7 +1,8 @@
 /* ------------------------------------------------------------------
    Painted Poesy by Priyanshi: Other Works
    The Other Works page and its pop-ups are built from this file.
-   Entries appear in this order. The first line under each title is the
+   Entries appear in this order. A set (images: [...]) shows its title and
+   reflection first, then its images together. The first line under each title is the
    tagline; "reflection" holds the paragraphs that follow it.
 
    Each image has two files in images/other-works/: the full-size photo
@@ -106,14 +107,15 @@ window.OTHER_WORKS = [
       "I kept the road and the distant towers in view across all five sketches. They give me a way to measure changes that might otherwise slip past: a crane above a low foundation, another row of floors, a roofline beginning to hold its own against the skyline.",
       "What interests me is the moment a building becomes familiar. I can point to where a floor was added. It’s harder to say when I began to expect the building to be there.",
     ],
-    // Shown in upload order, each with its own caption.
+    // Shown in this order, each with its own caption (01 and 02 swapped from
+    // upload order at the artist's request).
     sketches: [
       { label: "Sketch 01", image: "yall-street-01", w: 2000, h: 1500,
-        alt: "Sketch 01, framed: a black-ink street view with a crane rising over the low first levels of a building, towers and an arched roof behind it.",
-        caption: "A single crane lifts my eye from the low first levels. For now, the towers behind it still have most of the sky to themselves." },
-      { label: "Sketch 02", image: "yall-street-02", w: 2000, h: 1500,
-        alt: "Sketch 02, framed: the same street view with an open, curved construction site in the middle ground and the arched roof and towers beyond.",
+        alt: "Sketch 01, framed: a black-ink street view with an open, curved construction site in the middle ground and the arched roof and towers beyond.",
         caption: "The open site gives the view a different center. I follow its curved perimeter before my eye returns to the buildings beyond." },
+      { label: "Sketch 02", image: "yall-street-02", w: 2000, h: 1500,
+        alt: "Sketch 02, framed: the same street view with a crane rising over the low first levels of a building, towers and an arched roof behind it.",
+        caption: "A single crane lifts my eye from the low first levels. For now, the towers behind it still have most of the sky to themselves." },
       { label: "Sketch 03", image: "yall-street-03", w: 2000, h: 1500,
         alt: "Sketch 03, framed: the same street view with stacked floors of a new building stretching across the block, the arched roof partly visible behind them.",
         caption: "Stacked floors draw a new horizontal line across the block. The arched roof behind them is still visible, but I have to look for it now." },
@@ -153,6 +155,56 @@ window.OTHER_WORKS = [
     reflection: [
       "These are my lungs. I chose to represent them through branching texture and color rather than an anatomical outline. My eye follows the fork of deep red near the top, then the much finer gold passages spreading through the rust-colored ground.",
       "There is something intimate about painting a part of myself I know through feeling rather than sight. Most of the time, a breath comes and goes without asking for my attention. When I stand in front of this piece, I notice the next one.",
+    ],
+  },
+  {
+    // A set: the title and reflection come first, then its images together,
+    // in this order. An image with image: null is skipped until its files exist.
+    id: "night-sky", title: "The Night Sky, Three Ways",
+    images: [
+      { label: "Six panels", image: "night-sky-six-panels", w: 1700, h: 2000,
+        alt: "Six narrow indigo and violet-black panels in two rows of three, with winding trails of white pearl stars." },
+      // Photograph not supplied yet: add night-sky-nine-panels.jpg and
+      // night-sky-nine-panels-small.jpg, then set image, w and h.
+      { label: "Nine panels", image: null, w: 2000, h: 2000,
+        alt: "Nine dark blue squares in a grid; pearl stars form small arcs, loose clusters, and a bright band along the upper-right square." },
+      { label: "Nine squares", image: "night-sky", w: 2000, h: 2000,
+        alt: "Nine charcoal-blue squares with pearl stars, including a copper-toned glimmer in the upper middle and a curved trail at lower right." },
+    ],
+    tagline: "How the eye finds a constellation.",
+    reflection: [
+      "The pearls are stars. In the six tall panels, I follow a bright trail as it climbs through violet-black, thins to a few points, and gathers again. In the first set of squares, my eye moves from one small cluster to another. In the last, a glimmer of copper catches me looking past the stars, into the dark around them.",
+      "What interests me is how readily I draw a line between two lights when no line has been painted. I can come back to the same patch of sky and find another constellation. The stars have stayed where they were; it is my way of looking that has moved.",
+    ],
+  },
+  {
+    id: "corals", title: "Corals",
+    image: "corals", w: 1400, h: 2000,
+    alt: "Nine upright panels in a diamond arrangement, with pink and white marbling across the middle row and pearl-studded blue panels above and below.",
+    tagline: "Where the pink breaks through.",
+    reflection: [
+      "From a distance, the three pink panels across the middle are what I see first. Up close, I find that same color winding through the blue above and below them. A whole band of coral pink in one panel becomes a thread I could easily miss in the next.",
+      "Here the pearls are pearls. I like the difference between the painted curves, which carry my eye along, and the small, rounded surfaces that bring it to a stop. I notice one pearl, then the color immediately around it, and the reef comes into focus a little at a time.",
+    ],
+  },
+  {
+    id: "oceans", title: "Oceans",
+    image: "oceans", w: 2000, h: 2000,
+    alt: "Nine square panels in a grid with blue, white, green, and gold currents and clusters of pearls tracing their bends.",
+    tagline: "Nine small ways into deep water.",
+    reflection: [
+      "In the upper-left panel, the blue turns inward around a green center. In the lower middle, it circles a small pale point. I like moving between those two places: they have almost the same turning motion, yet one feels like a pool I could look into and the other like water closing over something just out of sight.",
+      "The pearls here are part of the ocean itself. Some gather along a bend in the painted current; others sit in a pale stretch where I nearly overlook them. Their roundness gives my eye something to measure the water against. A square that looked small from across the room begins to feel deep.",
+    ],
+  },
+  {
+    id: "wooden-surfaces", title: "Wooden Surfaces",
+    image: "wooden-surfaces", w: 2400, h: 1520,
+    alt: "Eight brown and copper squares in two rows of four, with markings resembling knots, dark grain, and fine gold or cream veins.",
+    tagline: "What the grain remembers.",
+    reflection: [
+      "Eight squares give me eight different ways to look at brown. In one, a copper line wanders through a dark field like a fine split in timber. In another, pale veins spread so densely that the brown shows through in small islands. My eye keeps returning to the darker panel with a single knot-like curl. It takes very little there to suggest an entire grain.",
+      "What draws me to wood is this difference between the edge and the interior. I can give every panel the same square edge. The line inside each one still goes its own way.",
     ],
   },
 ];

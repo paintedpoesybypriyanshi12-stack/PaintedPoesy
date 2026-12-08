@@ -2,7 +2,7 @@
 
 The website for **Painted Poesy by Priyanshi**: contemporary mixed-media paintings by
 Priyanshi Pandey, Dallas, Texas. The site centres on the current series, **Navarathna**:
-nine paintings inspired by the nine gems of the Indian Navaratna tradition.
+nine paintings inspired by the nine gems of the Indian Navarathna tradition.
 
 Live at [paintedpoesybypriyanshi.art](https://paintedpoesybypriyanshi.art).
 
@@ -13,7 +13,7 @@ Live at [paintedpoesybypriyanshi.art](https://paintedpoesybypriyanshi.art).
 | **Home** | A full-screen, slowly flowing animation made from the Blue Sapphire painting, the headline, and links to the three sections. |
 | **About Me** | Priyanshi's story, practice and process, with close-up photographs. |
 | **Navarathna** | The series introduction, the tradition behind it, and all nine works with their descriptions. Each painting opens into a larger view. |
-| **Other Works** | Twelve works outside the series, each beside Priyanshi's reflection on it, including the five Ya’ll Street sketches. Each work opens into a larger view. |
+| **Other Works** | Sixteen works outside the series, each with Priyanshi's reflection on it, including the five Ya’ll Street sketches and The Night Sky, Three Ways. Each work opens into a larger view. |
 | **Contact Us** | A pop-up form, available from every page. |
 
 It is a plain static website: HTML, CSS and JavaScript with no build step, so it can
@@ -65,6 +65,15 @@ under the title) and reflection paragraphs. Each photo has two files in
 `images/other-works/`: the full-size one (about 2000 px on its longest side, used in the
 pop-up) and a `-small` copy (about half that, used on the page). Photos are shown whole,
 never cropped. These works carry no gem, series, medium, size or year unless you add them.
+
+A work shown in several photographs (The Night Sky, Three Ways) lists them under
+`images`; its title and reflection come first, then the photos together.
+
+*Still to do:* The Night Sky's second photograph (the nine dark blue squares with a
+bright band along the upper-right square) has not been supplied. Save it as
+`night-sky-nine-panels.jpg` and `night-sky-nine-panels-small.jpg` in
+`images/other-works/`, then fill in its `image`, `w` and `h` in `other-works.js`.
+Until then the set shows its other two photos.
 
 **Contact form.** Messages are delivered by [Web3Forms](https://web3forms.com) (free plan)
 to paintedpoesybypriyanshi12@gmail.com. Settings are in `web3forms` at the top of
